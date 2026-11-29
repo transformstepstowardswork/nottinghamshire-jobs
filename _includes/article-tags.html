@@ -1,5 +1,5 @@
 {% assign seen_tags = '' | split: ',' %}
-{% capture archive %}/articles/{% if page.locale == 'zh-Hant' %}zh-hant/{% endif %}{% endcapture %}
+{% capture archive %}/{{ page.section | default: 'articles' }}/{% if page.locale == 'zh-Hant' %}zh-hant/{% endif %}{% endcapture %}
 {% for raw_tag in include.tags %}
   {% assign label = raw_tag | strip | split: ' ' | join: ' ' %}
   {% assign key = label | downcase %}

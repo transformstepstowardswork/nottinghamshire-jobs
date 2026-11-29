@@ -20,7 +20,7 @@ review and approval; routine content editing does not authorise those changes.
    changes, `Verify Pages readiness` builds and verifies real output without
    deploying. An unchanged candidate can reuse its valid check/review evidence.
 3. Obtain the applicable approval for the exact change reaching `main`.
-   CMS Save creates a Git commit; when saved on the publishing branch it can
+   An editorial source save creates a Git commit; when saved on the publishing branch it can
    trigger publication. Saving on a non-main branch does not itself deploy.
 4. Follow `Publish verified Pages` for the actual resulting `main` SHA, which
    may differ from the reviewed PR head after merging. Confirm build, output
@@ -97,7 +97,7 @@ one successful entry.
 
 ## Failure and recovery
 
-- **CMS Save succeeds but verification fails:** the Git commit exists; new content
+- **An editorial source save succeeds but verification fails:** the Git commit exists; new content
   is not published by this pipeline. Check the failed run for that commit. Remove
   the indicated unsafe link/unsupported HTML or fix the missing image/alt, then
   Save and observe a new verified build. Do not equate Save with publication.
@@ -143,4 +143,22 @@ pass the existing CSV safety contract. CMS does not manage Jobs.
 - [Publishing source selection, existing workflows and environment restrictions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [Official Jekyll builder inputs](https://github.com/actions/jekyll-build-pages/blob/v1/action.yml)
 - [Official Pages artifact uploader](https://github.com/actions/upload-pages-artifact/blob/v4/action.yml)
-- [Pages CMS configuration](https://pagescms.org/docs/configuration/) and [rich-text field](https://pagescms.org/docs/configuration/fields/rich-text/)
+
+
+
+## Agent editorial updates
+
+Use EDITOR_GUIDE.md and scripts/editorial_schema.json for Article/Activity source.
+Codex and ChatGPT use existing GitHub access. Anthony can complete a necessary
+merge or GitHub web/mobile step. One entry or a batch uses the same main-push
+publisher; branch saves are not public deployments.
+
+The shared build installs scripts/requirements-editorial.txt, validates
+frontmatter and generates responsive image metadata/variants before Jekyll.
+Generated HTML must still pass both verifiers before upload. The main-only
+trigger, immutable revision, downstream artifact and freshness check remain.
+
+CMS configuration removal is separate from removing the installed GitHub App's
+access. After live acceptance, inspect the actual App installation and remove
+only its Nottinghamshire Jobs access; do not revoke unrelated repositories.
+This account step is reserved for Anthony.

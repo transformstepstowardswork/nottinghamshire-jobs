@@ -48,10 +48,13 @@ def check_production(workflow, gate):
         require(not any(key in step for key in ('if', 'continue-on-error')), 'gate and upload require default success semantics')
     require(gate['runs']['using'] == 'composite', 'shared build gate is inspectable')
     gate_steps = gate['runs']['steps']
-    require(len(gate_steps) == 3, 'one build then both real output verifiers')
-    require(gate_steps[0]['uses'] == 'actions/jekyll-build-pages@v1', 'official Pages Jekyll builder')
-    require(gate_steps[0]['with'] == {'source': './', 'destination': './_site', 'build_revision': '${{ github.event.pull_request.head.sha || github.sha }}'}, 'immutable source revision and one destination')
-    require([s['run'] for s in gate_steps[1:]] == ['python scripts/verify_editorial_html.py _site', 'python scripts/verify_public_site.py _site'], 'real output must pass both verifiers before upload')
+    require(len(gate_steps) == 6, 'editorial preparation, one build, then both real output verifiers')
+    require(gate_steps[0]['uses'] == 'actions/setup-python@v5', 'editorial Python is explicit')
+    require(gate_steps[1]['run'] == 'python -m pip install -r scripts/requirements-editorial.txt', 'declared build dependencies')
+    require(gate_steps[2]['run'] == 'python scripts/prepare_editorial.py', 'validate source and derive images before Jekyll')
+    require(gate_steps[3]['uses'] == 'actions/jekyll-build-pages@v1', 'official Pages Jekyll builder')
+    require(gate_steps[3]['with'] == {'source': './', 'destination': './_site', 'build_revision': '${{ github.event.pull_request.head.sha || github.sha }}'}, 'immutable source revision and one destination')
+    require([s['run'] for s in gate_steps[4:]] == ['python scripts/verify_editorial_html.py _site', 'python scripts/verify_public_site.py _site'], 'real output must pass both verifiers before upload')
     for step in gate_steps:
         require(not any(key in step for key in ('if', 'continue-on-error')), 'shared gate must fail closed')
     deploy_steps = deploy['steps']

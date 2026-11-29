@@ -3,6 +3,16 @@ description: Build one real site directory and fail before any artifact upload o
 runs:
   using: composite
   steps:
+    - name: Set up editorial Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install editorial build dependencies
+      shell: bash
+      run: python -m pip install -r scripts/requirements-editorial.txt
+    - name: Validate content and prepare responsive images
+      shell: bash
+      run: python scripts/prepare_editorial.py
     - name: Build with GitHub Pages Jekyll
       uses: actions/jekyll-build-pages@v1
       with:

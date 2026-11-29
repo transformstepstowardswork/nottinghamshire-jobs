@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "collections": {
+    "_articles_en": {"section": "articles", "locale": "en", "required": ["title", "date"]},
+    "_articles_zh": {"section": "articles", "locale": "zh-Hant", "required": ["title", "date"]},
+    "_activities_en": {"section": "activities", "locale": "en", "required": ["title"]},
+    "_activities_zh": {"section": "activities", "locale": "zh-Hant", "required": ["title"]}
+  },
+  "text_fields": ["title", "summary", "category", "image", "image_alt", "author_name", "source_name", "source_url", "start_time", "end_time", "venue", "organiser", "eligibility", "cost", "registration_url"],
+  "date_fields": ["date", "start_date", "end_date"],
+  "list_fields": ["tags"],
+  "article_categories": {
+    "en": ["Job seeking", "Skills and careers", "Life and wellbeing", "Transform updates"],
+    "zh-Hant": ["求職", "技能與職涯", "生活與身心健康", "Transform 最新消息"]
+  },
+  "media_prefix": "/nottinghamshire-jobs/media/images/",
+  "body": "Markdown after the closing frontmatter delimiter. Field meanings and editorial judgement are in EDITOR_GUIDE.md."
+}

@@ -65,7 +65,10 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { validDate, londonEnd, classify, londonParts };
   } else {
-    arrange(document);
-    setInterval(() => arrange(document), 30000);
+    window.TransformActivities = { validDate, londonEnd, classify, londonParts };
+    if (!document.querySelector('[data-editorial-browser]')) {
+      arrange(document);
+      setInterval(() => arrange(document), 30000);
+    }
   }
 }());

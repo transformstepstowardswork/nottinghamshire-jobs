@@ -11,6 +11,7 @@ on:
       - locale.js
       - activities.js
       - articles.js
+      - editorial.js
       - styles.css
       - _config.yml
       - _layouts/**
@@ -20,7 +21,9 @@ on:
       - articles/**
       - activities/**
       - media/**
-      - .pages.yml
+      - _data/**
+      - .agents/skills/nottinghamshire-editorial/**
+      - editorial-packages/**
       - README.md
       - EDITOR_GUIDE.md
       - PAGES_RUNBOOK.md
@@ -53,6 +56,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install editorial test dependencies
+        run: python -m pip install -r scripts/requirements-editorial.txt
+
       - name: Run Python regression tests
         run: python -m unittest discover -s tests -v
 
@@ -68,4 +74,4 @@ jobs:
         run: node --test tests/job-link-policy.test.js
 
       - name: Run locale and activity-time regression tests
-        run: node --test tests/locale.test.js tests/activities.test.js tests/articles.test.js
+        run: node --test tests/locale.test.js tests/activities.test.js tests/articles.test.js tests/editorial.test.js

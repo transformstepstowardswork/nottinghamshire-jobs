@@ -53,6 +53,7 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { normalizeTag, uniqueTags, applyArticleFilter };
   } else {
-    applyArticleFilter(document, window);
+    window.TransformArticles = { normalizeTag, uniqueTags };
+    if (!document.querySelector('[data-editorial-browser]')) applyArticleFilter(document, window);
   }
 }());

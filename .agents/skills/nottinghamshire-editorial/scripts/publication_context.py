@@ -69,12 +69,11 @@ def main():
     parser.add_argument("--merge-method", choices=("merge", "squash", "rebase"))
     args = parser.parse_args()
     try:
-        root = Path(__file__).resolve().parents[4]
         active_root = subprocess.check_output(
             ["git", "rev-parse", "--show-toplevel"], text=True, stderr=subprocess.PIPE
         ).strip()
-        if Path(active_root).resolve() != root:
-            raise ValueError("Run from this skill's repository working tree")
+        if not (Path(active_root) / '_config.yml').is_file():
+            raise ValueError("Run from the Nottinghamshire Jobs repository working tree")
         remote = subprocess.check_output(
             ["git", "remote", "get-url", "origin"], text=True, stderr=subprocess.PIPE
         ).strip()
