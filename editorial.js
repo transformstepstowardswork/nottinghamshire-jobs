@@ -119,7 +119,7 @@
         link.href = urlFor(window.location.pathname, { ...state, category: link.dataset.categoryChoice, page: 1 }, activity);
       });
       root.querySelector('#editorial-no-results').hidden = selection.total !== 0;
-      root.querySelector('#editorial-results').textContent = selection.total + ' ' + ui.results;
+      root.querySelector('#editorial-results').textContent = selection.total + ' ' + (selection.total === 1 ? ui.result : ui.results);
       pagination.hidden = selection.pages <= 1;
       previous.hidden = state.page <= 1;
       next.hidden = state.page >= selection.pages;

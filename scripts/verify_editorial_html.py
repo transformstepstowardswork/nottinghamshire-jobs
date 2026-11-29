@@ -89,7 +89,7 @@ class EditorialParser(HTMLParser):
         if len(names) != len(set(names)):
             self.fail(f'duplicate attribute on <{tag}>')
         attributes = dict(attrs)
-        is_analytics = (attributes == ANALYTICS_SCRIPT and tag == 'script'
+        is_analytics = (attributes in (ANALYTICS_SCRIPT, {**ANALYTICS_SCRIPT, 'async': None}) and tag == 'script'
                         and self.stack == ['html', 'body'])
         for name, value in attrs:
             if name not in COMMON | ATTRS.get(tag, set()) and not is_analytics:

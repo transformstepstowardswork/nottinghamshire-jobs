@@ -108,10 +108,12 @@ def build(output):
     checksums = []
     for host in ['codex', 'chatgpt']:
         target = output / f'{NAME}-{host}.zip'
-        with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        # Stored ZIP members avoid platform-specific zlib output for these small packages.
+        with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_STORED) as archive:
             for name, data in sorted(package_files(host).items()):
                 info = zipfile.ZipInfo(NAME + '/' + name, date_time=(2026, 1, 1, 0, 0, 0))
-                info.compress_type = zipfile.ZIP_DEFLATED
+                info.compress_type = zipfile.ZIP_STORED
+                info.create_system = 3
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, data)
         checksums.append(hashlib.sha256(target.read_bytes()).hexdigest() + '  ' + target.name)

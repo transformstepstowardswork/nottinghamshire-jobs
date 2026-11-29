@@ -392,7 +392,7 @@
 #events-all { grid-template-columns: 1fr; }
 .editorial-card--activity { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 0 1.5rem; }
 .editorial-card--activity h2 { margin-top: 0; }
-.editorial-date { width: 84px; padding: .75rem .35rem; text-align: center; color: var(--accent-deep); border-radius: 12px; background: var(--surface-subtle); font-size: .8rem; }
+.editorial-date { align-self: start; width: 84px; padding: .75rem .35rem; text-align: center; color: var(--accent-deep); border-radius: 12px; background: var(--surface-subtle); font-size: .8rem; }
 .editorial-date time { display: grid; gap: .1rem; }
 .editorial-date time span { font-size: 2rem; line-height: 1.1; font-weight: 750; }
 .editorial-venue { margin: .6rem 0 0; color: var(--muted); font-size: .9rem; }
