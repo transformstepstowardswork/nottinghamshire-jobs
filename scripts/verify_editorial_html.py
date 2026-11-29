@@ -5,6 +5,11 @@ from urllib.parse import unquote, urljoin, urlsplit
 import argparse
 import sys
 
+try:
+    from .editorial_links import LinkParser
+except ImportError:
+    from editorial_links import LinkParser
+
 BASE = '/nottinghamshire-jobs/'
 VOID = {'meta', 'link', 'img', 'br', 'hr', 'input'}
 TAGS = set('html head body title meta link script a div span header nav main section article aside footer address p h1 h2 h3 h4 h5 h6 ul ol li blockquote em strong b i s del code pre br hr img time dl dt dd table thead tbody tr th td label input select option button details summary'.split())
@@ -169,8 +174,12 @@ def verify(site):
             url = BASE + relative.removesuffix('index.html')
             parser = EditorialParser(url)
             try:
-                parser.feed(path.read_text(encoding='utf-8'))
+                text = path.read_text(encoding='utf-8')
+                parser.feed(text)
                 errors.extend(f'{relative}:{error}' for error in parser.finish())
+                links = LinkParser(text, url)
+                links.feed(text)
+                errors.extend(f'{relative}:{error}' for error in links.errors)
             except (ValueError, UnicodeError) as exc:
                 errors.append(f'{relative}: invalid HTML or encoding: {exc}')
     return errors

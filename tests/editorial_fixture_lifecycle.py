@@ -41,7 +41,7 @@ def check():
     assert '已修改活動' in zh_activity and '中文測試活動' in zh_activity
     assert '/activities/zh-hant/sample/' in zh_activity and '/activities/zh-hant/sample-2/' in zh_activity
     source_only = (site / 'articles/en/source-only/index.html').read_text(encoding='utf-8')
-    assert 'Source: <a href="http://example.org/source">Plain source</a>' in source_only
+    assert 'Source: <a href="http://example.org/source" target="_blank" rel="noopener noreferrer">Plain source</a>' in source_only
     assert '<span>By ' not in source_only and ' · ' not in source_only
     author_only = (site / 'articles/en/author-only/index.html').read_text(encoding='utf-8')
     assert 'By Sole author' in author_only and 'Source:' not in author_only

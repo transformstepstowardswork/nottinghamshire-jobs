@@ -11,8 +11,14 @@ Use the same source format for a single entry or a batch.
 | Article | `_articles_en/` | `_articles_zh/` |
 | Activity | `_activities_en/` | `_activities_zh/` |
 
-English and Traditional Chinese are independently authored. Create or translate
-both only when requested. Keep an existing entry's filename when editing it.
+Prepare both English and Traditional Chinese by default for new entries and
+updates, including when supplied copy is in only one language. A single-language
+request from Anthony overrides this default. The versions are stored separately:
+find existing counterparts by subject or Activity registration URL, update both,
+and create a missing counterpart for the requested item. Keep facts and supplied
+image references consistent, with natural translated copy, categories/tags and
+alt text. Preserve names, addresses and links. This does not require translating
+unrelated historical entries. Keep each existing entry's filename when editing it.
 The filename determines its stable public address, even if the title changes.
 New files use an unused `YYYY-MM-DD-HH-MM-SS.md` filename.
 
@@ -24,6 +30,19 @@ Quote text containing colons, quotes, numeric-looking values and times.
 The [machine-readable schema](scripts/editorial_schema.json) owns field names and
 types. This guide owns their editorial meaning. Existing content and the actual
 source material supply facts.
+
+## Links
+
+External web links open in a new tab. Ordinary links within this site and page
+anchors stay in the same tab. The My Next Step walkthrough is an explicit
+new-tab exception because it has no return navigation. Email and telephone links
+keep their normal handling.
+
+Use normal Markdown links. After Jekyll renders Articles and Activities, the
+shared build adds `target="_blank"` and `rel="noopener noreferrer"` to external
+web links, including body, registration and source-credit links. This works
+without JavaScript and applies to existing entries too. Check both an external
+destination and internal navigation when verifying publication.
 
 ## Article fields
 

@@ -2,7 +2,7 @@
 name: nottinghamshire-editorial
 description: Create, edit and publish Transform Jobs Articles and Activities from supplied notes, flyers, text, images or sources in English and Traditional Chinese. Use for this repository's editorial content, including individual or batch updates; excludes weekly vacancy collection and website development.
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
 ---
 
 # Nottinghamshire Articles and Activities
@@ -17,7 +17,7 @@ In a repository checkout follow its applicable instructions and read
 GitHub tools to read those same paths. Bundled copies in `references/` support
 offline drafting; current repository sources govern publication.
 
-Establish Article or Activity, new entry or edit, requested language(s), and
+Establish Article or Activity, new entry or edit, any explicit language exception, and
 draft or publication from the request. Infer clear choices. Ask only about a
 missing fact or ambiguity that changes the result; prepare independent copy
 while waiting. One person publishes; individual and batch updates use the same
@@ -40,9 +40,17 @@ URLs or credits. Ask for a missing required Article publication date; unknown
 optional Activity details stay blank. Times use quoted 24-hour HH:MM in
 Europe/London. Do not treat the filename's date as the publication/event date.
 
-English and Traditional Chinese are independent. Create or translate both only
-when asked. Preserve names, addresses, links and facts when translating. Do not
-translate credited names or publication titles by inference.
+Prepare both English and Traditional Chinese for every Article or Activity by
+default, even when supplied copy is in only one language. Produce only one
+language when Anthony explicitly requests that exception. The two versions are
+stored separately; check for an existing counterpart by the same subject or
+Activity registration URL, rather than matching titles alone. Update both
+existing versions and preserve each filename/URL; create a missing counterpart
+for the requested item. Keep factual details, categories/topics and supplied
+image references consistent across both versions, with natural translated copy
+and alt text. Preserve names, addresses, links and facts; do not translate
+credited names or publication titles by inference. Do not translate unrelated
+historical entries as part of an update.
 
 Article credits use `author_name`, `source_name` and `source_url`. For a repost,
 obtain all three supplied values and confirmed permission before publication.
@@ -59,6 +67,13 @@ paths begin `/nottinghamshire-jobs/media/images/`. Keep originals; the build
 creates smaller variants automatically. Prefer ordinary Markdown, safe links and
 no embedded scripts, forms or iframes. Do not include confidential participant
 material in this public repository.
+
+External HTTP(S) links open in a new tab with `rel="noopener noreferrer"`.
+Ordinary internal links and contents anchors stay in the same tab. Preserve the
+My Next Step walkthrough's new-tab exception because it has no return navigation.
+Write normal Markdown links; the shared build applies this policy to generated
+editorial pages, including registration and credit links. Check the resulting
+destinations during publication verification.
 
 ## Work in Codex or ChatGPT
 
