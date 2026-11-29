@@ -1,5 +1,5 @@
 import unittest
-from scripts.verify_editorial_html import EditorialParser
+from scripts.verify_editorial_html import EditorialParser, ANALYTICS_SCRIPT
 
 HEAD = '<!doctype html><html><head><script src="/nottinghamshire-jobs/locale.js" defer></script></head><body>'
 TAIL = '</body></html>'
@@ -13,6 +13,21 @@ def errors(fragment):
 
 
 class EditorialSafetyTests(unittest.TestCase):
+    def test_exact_async_analytics_is_allowed_without_expanding_script_access(self):
+        parser = EditorialParser('/nottinghamshire-jobs/articles/')
+        attrs = ' '.join(f'{key}=\'{value}\'' for key, value in ANALYTICS_SCRIPT.items())
+        parser.feed(HEAD + '<script async ' + attrs + '></script>' + TAIL)
+        self.assertEqual(parser.finish(), [])
+
+    def test_editorial_controls_and_responsive_images_remain_passive(self):
+        parser = EditorialParser('/nottinghamshire-jobs/articles/')
+        parser.feed(HEAD + '<label for="search">Search</label><input id="search" type="search" autocomplete="off"><button type="button">Reset</button><select><option value="CV">CV</option></select><details><summary>Contents</summary><p>Headings</p></details><img src="/nottinghamshire-jobs/media/images/flyer.jpg" alt="Flyer" width="1600" height="800" loading="lazy" decoding="async" srcset="/nottinghamshire-jobs/media/images/generated/small.webp 400w, /nottinghamshire-jobs/media/images/flyer.jpg 1600w" sizes="100vw">' + TAIL)
+        self.assertEqual(parser.finish(), [])
+        for source in ['javascript:alert(1) 400w', 'https://evil.test/x.png 400w', '/nottinghamshire-jobs/media/images/x.png 0w']:
+            parser = EditorialParser('/nottinghamshire-jobs/articles/')
+            parser.feed(HEAD + '<img src="/nottinghamshire-jobs/media/images/x.png" alt="x" srcset="' + source + '">' + TAIL)
+            self.assertTrue(parser.finish(), source)
+
     def test_approved_analytics_beacon_is_allowed_once_in_body(self):
         self.assertEqual(errors('<main><p>Article</p></main>' + BEACON), [])
         self.assertTrue(errors(BEACON + BEACON))

@@ -6,15 +6,19 @@ import argparse
 import sys
 
 BASE = '/nottinghamshire-jobs/'
-VOID = {'meta', 'link', 'img', 'br', 'hr'}
-TAGS = set('html head body title meta link script a div span header nav main section article footer address p h1 h2 h3 h4 h5 h6 ul ol li blockquote em strong b i s del code pre br hr img time dl dt dd table thead tbody tr th td'.split())
+VOID = {'meta', 'link', 'img', 'br', 'hr', 'input'}
+TAGS = set('html head body title meta link script a div span header nav main section article aside footer address p h1 h2 h3 h4 h5 h6 ul ol li blockquote em strong b i s del code pre br hr img time dl dt dd table thead tbody tr th td label input select option button details summary'.split())
 COMMON = {'class', 'id', 'lang', 'title', 'hidden', 'aria-label', 'aria-current', 'aria-hidden', 'aria-describedby', 'data-i18n', 'data-i18n-aria-label', 'data-locale-link', 'data-section-link', 'data-lang-option', 'data-content-locale', 'data-content-section', 'data-site-base', 'data-event', 'data-start', 'data-end', 'data-end-time'}
+COMMON |= {'data-entry', 'data-title', 'data-summary', 'data-category', 'data-tags', 'data-editorial-browser', 'data-editorial-detail', 'data-editorial-back', 'data-event-ended', 'data-ui', 'data-category-choice'}
 ATTRS = {
-    'a': {'href', 'target', 'rel'}, 'img': {'src', 'alt'}, 'time': {'datetime'},
+    'a': {'href', 'target', 'rel'}, 'img': {'src', 'alt', 'width', 'height', 'loading', 'decoding', 'srcset', 'sizes'}, 'time': {'datetime'},
     'meta': {'charset', 'name', 'content'}, 'link': {'href', 'rel', 'type'},
     'script': {'src', 'defer'}, 'ol': {'start'}, 'th': {'align'}, 'td': {'align'},
+    'label': {'for'}, 'input': {'type', 'placeholder', 'autocomplete'},
+    'select': {'name'}, 'option': {'value', 'selected'}, 'button': {'type'},
+    'p': {'role', 'aria-live'}, 'details': {'open'},
 }
-SCRIPTS = {BASE + 'locale.js', BASE + 'activities.js', BASE + 'articles.js'}
+SCRIPTS = {BASE + 'locale.js', BASE + 'activities.js', BASE + 'articles.js', BASE + 'editorial.js'}
 ANALYTICS_SCRIPT = {
     'type': 'module',
     'src': 'https://static.cloudflareinsights.com/beacon.min.js',
@@ -85,7 +89,7 @@ class EditorialParser(HTMLParser):
         if len(names) != len(set(names)):
             self.fail(f'duplicate attribute on <{tag}>')
         attributes = dict(attrs)
-        is_analytics = (attributes == ANALYTICS_SCRIPT and tag == 'script'
+        is_analytics = (attributes in (ANALYTICS_SCRIPT, {**ANALYTICS_SCRIPT, 'async': None}) and tag == 'script'
                         and self.stack == ['html', 'body'])
         for name, value in attrs:
             if name not in COMMON | ATTRS.get(tag, set()) and not is_analytics:
@@ -95,6 +99,21 @@ class EditorialParser(HTMLParser):
                     check_url(value or '', self.page_path, tag == 'img')
                 except ValueError as exc:
                     self.fail(f'unsafe {name} on <{tag}>: {exc}')
+            if name == 'srcset':
+                for candidate in (value or '').split(','):
+                    parts = candidate.strip().split()
+                    try:
+                        if len(parts) != 2 or not parts[1].endswith('w') or not parts[1][:-1].isdigit() or int(parts[1][:-1]) <= 0:
+                            raise ValueError('expected image URL and positive width descriptor')
+                        check_url(parts[0], self.page_path, image=True)
+                    except ValueError as exc:
+                        self.fail(f'unsafe srcset: {exc}')
+            if tag == 'img' and name in {'width', 'height'} and (not value or not value.isdigit() or int(value) <= 0):
+                self.fail(f'invalid image {name}')
+        if tag == 'input' and attributes.get('type') != 'search':
+            self.fail('only editorial search inputs are supported')
+        if tag == 'button' and attributes.get('type') != 'button':
+            self.fail('only non-submitting editorial buttons are supported')
         if tag == 'img' and ('alt' not in attributes or not attributes.get('src')):
             self.fail('images need src and alt attributes')
         elif tag == 'img' and not attributes.get('alt') and attributes.get('src') != BASE + 'icons/apple-touch-icon.png':

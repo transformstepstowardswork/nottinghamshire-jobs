@@ -11,7 +11,7 @@ except ImportError:  # Direct CLI execution from scripts/.
 
 BASE = '/nottinghamshire-jobs/'
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('app.js', 'jobs.csv', 'locale.js', 'articles.js', 'activities.js',
+ASSETS = ('app.js', 'jobs.csv', 'locale.js', 'articles.js', 'activities.js', 'editorial.js',
           'demos/my-next-step-en.html', 'demos/my-next-step-zh-hant.html',
           'styles.css', 'logo_wbg.jpg', 'manifest.webmanifest',
           'icons/apple-touch-icon.png', 'icons/app-icon-192.png', 'icons/app-icon-512.png')
@@ -26,6 +26,8 @@ class LocalResources(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
+            if name == 'srcset' and value:
+                self.urls.extend(candidate.strip().split()[0] for candidate in value.split(',') if candidate.strip())
             if value and (name == 'src' or (name == 'href' and tag == 'link')):
                 self.urls.append(value)
 
@@ -39,7 +41,7 @@ def verify(site, source=ROOT):
     for name in ARCHIVES:
         if not (site / name).is_file():
             errors.append(f'{name}: expected language archive missing')
-    for name in ('tests', 'scripts', '.git', '.github', 'PAGES_RUNBOOK.md'):
+    for name in ('tests', 'scripts', '.git', '.github', '.agents', 'editorial-packages', 'PAGES_RUNBOOK.md', 'DESIGN.md'):
         if (site / name).exists():
             errors.append(f'{name}: internal source must not enter public output')
     if (site / 'support.html').is_file():

@@ -1,0 +1,7 @@
+{% assign image_meta = site.data.editorial_images[include.src] %}
+{% assign image_prefix = include.src | slice: 0, 35 %}
+{% if include.src and include.alt and image_prefix == '/nottinghamshire-jobs/media/images/' %}
+  {% assign image_small = image_meta.variants | first %}
+  {% assign image_large = image_meta.variants | last %}
+  <img class="{{ include.class | escape }}" src="{% if include.thumbnail and image_small %}{{ image_small.url | escape }}{% elsif image_large %}{{ image_large.url | escape }}{% else %}{{ include.src | escape }}{% endif %}" alt="{{ include.alt | escape }}"{% if image_meta %} width="{{ image_meta.width }}" height="{{ image_meta.height }}"{% endif %}{% if image_small %} srcset="{% for variant in image_meta.variants %}{% unless forloop.first %}, {% endunless %}{{ variant.url | escape }} {{ variant.width }}w{% endfor %}{% if image_meta.width > image_large.width %}, {{ include.src | escape }} {{ image_meta.width }}w{% endif %}" sizes="{% if include.thumbnail %}(max-width: 760px) 160px, 120px{% else %}(max-width: 760px) 100vw, 760px{% endif %}"{% endif %}{% if include.thumbnail %} loading="lazy"{% else %} loading="eager"{% endif %} decoding="async">
+{% endif %}

@@ -1,31 +1,110 @@
-# Editing articles and activities
+# Articles and Activities editor guide
 
-Open Pages CMS with your authorised editor account and select this repository and its publishing branch. Choose **Articles — English**, **文章 — 繁體中文**, **Activities — English** or **活動 — 繁體中文**. These are independent collections: publishing in one language does not create or translate an entry in the other.
+Articles and Activities are Markdown files in this repository. The editor is
+Codex or ChatGPT using the existing GitHub access. Anthony is the sole publisher.
+Use the same source format for a single entry or a batch.
 
-Choose **New** to create an entry, or open an existing entry to edit or delete it. Add a title and the available details. For an activity, leave unknown dates, times, cost and other details blank; use 24-hour `HH:MM` times in London local time. Unknown cost is displayed as unspecified. Add the main text in the rich-text editor; headings, lists, links and inline images can be added there. Use an `https://` or `http://` address for registration links.
+## Files and languages
 
-For an article, add one or more topics using the repeatable topic field, one topic per item. Enter the words without `#`; the site adds it. Readers can select topics on that language's article archive. Leave the field empty when no topic is needed.
+| Entry | English | Traditional Chinese |
+| --- | --- | --- |
+| Article | `_articles_en/` | `_articles_zh/` |
+| Activity | `_activities_en/` | `_activities_zh/` |
 
-## Article authors and source credits
+English and Traditional Chinese are independently authored. Create or translate
+both only when requested. Keep an existing entry's filename when editing it.
+The filename determines its stable public address, even if the title changes.
+New files use an unused `YYYY-MM-DD-HH-MM-SS.md` filename.
 
-Both Article collections have three optional credit fields: **Author / 作者** (`author_name`), **Source website or publication / 來源網站或刊物名稱** (`source_name`), and **Source link / 來源連結** (`source_url`). Enter the credited author, website/publication name and the HTTP(S) destination Anthony supplies. The destination may be the original article or the author's homepage; use the specified link.
+Use UTF-8 Markdown with YAML frontmatter between two `---` lines. Put the body
+after the second delimiter; there is no separate `body` frontmatter field.
+The layout supplies the title and structured details. Start body headings at H2.
+Quote text containing colons, quotes, numeric-looking values and times.
 
-For a repost, obtain confirmation that permission to repost has been given and complete all three fields before publication. Ask Anthony for missing credit details or permission confirmation. A credit link alone does not establish permission. Never infer authorship from an email sender, website owner or organisation, and do not invent credits for existing articles.
+The [machine-readable schema](scripts/editorial_schema.json) owns field names and
+types. This guide owns their editorial meaning. Existing content and the actual
+source material supply facts.
 
-Preserve the credited names and URL across English and Traditional Chinese versions. Translate a website/publication name only when Anthony supplies or approves that version. Use these fields for the standard credit rather than repeating it in the article body; retain any separately supplied copyright or permission wording.
+## Article fields
 
-The article page shows the author and linked source beneath its date/category, before its summary. Archive cards show the author only. Blank fields produce no empty labels. If only a source name is entered, it appears as text; a source URL without a source name is not displayed. These partial states support ordinary editing but do not replace the complete credit required for a repost.
+Required: `title` and `date` (actual publication date, `YYYY-MM-DD`).
 
-Choose an image from the image picker or upload one. Use a common web image (JPEG, PNG, WebP or GIF), a descriptive filename and a reasonably small file; add a clear image description in the alt-text field. Add a description to inline images too. A cover without an image description is not displayed. The CMS stores uploaded images in this repository.
+Optional: `summary`, `category`, `tags`, `image`, `image_alt`, `author_name`,
+`source_name` and `source_url`.
 
-Save the entry. **Save creates a Git commit; it does not prove the site built or published successfully.** Check the repository's Pages build in GitHub Actions, then open the published archive and the entry's link in the intended language. A new item receives a stable filename; changing its title does not change that address. Entries with the same title remain separate. If the build reports an editorial HTML error, remove the unsafe link or unsupported raw HTML and save again; ordinary headings, lists, links and images are supported.
+Use a concise summary that helps a reader choose the article. Select the most
+useful primary category; topics are a separate multi-value list.
 
-If an entry is missing, check that you selected the intended language, saved it on the publishing branch, and that the Pages build succeeded. Check required fields, image descriptions and web addresses. A failed build needs correction before it can appear. Deleting an entry removes it on the next successful build; check the public link afterwards. If the CMS or build reports an error you cannot resolve, keep the error message and ask for help.
+| English category | Traditional Chinese category |
+| --- | --- |
+| Job seeking | 求職 |
+| Skills and careers | 技能與職涯 |
+| Life and wellbeing | 生活與身心健康 |
+| Transform updates | Transform 最新消息 |
 
-The repository and its content, including drafts committed there, are not private. Do not put sensitive or personal information in an entry or image.
+These are the initial browsing categories, not a reason to distort an article.
+A useful future category may be added deliberately. Reuse the existing
+target-language tags before creating a new one. Store each topic as a YAML list
+item without a leading `#`; avoid duplicate case/spacing variants. A small set of
+relevant topics is more helpful than tagging every possible association.
 
-## Verified publication
+For a repost, use the supplied author name, source publication/website name and
+HTTP(S) URL, and confirm permission before publication. A credit is not permission.
+Do not infer an author from an email sender or translate credited names without
+instruction. Ordinary articles can leave unknown credits absent. Detail pages
+show the supplied author/source; archive entries show the author only.
 
-Articles and Activities use the established `Publish verified Pages` workflow. An approved change reaching `main` triggers a build, verification of the generated pages, and deployment of that same checked output. Routine editing does not require repeating the original commissioning steps or changing Pages settings or App permissions.
+## Activity fields
 
-Check the workflow for the exact saved or merged `main` revision, then open the public archive and entry. A save on another branch does not publish until the approved change reaches `main`; a failed verification needs correction before publication. See the [publishing and recovery runbook](PAGES_RUNBOOK.md) for failures and recovery. CMS editing does not manage the weekly Jobs feed.
+Required: `title`.
+
+Optional: `summary`, `start_date`, `start_time`, `end_date`, `end_time`, `venue`,
+`organiser`, `eligibility`, `cost`, `registration_url`, `tags`, `image` and
+`image_alt`.
+
+Dates use `YYYY-MM-DD`; times use quoted 24-hour `HH:MM` in Europe/London.
+Use an end date for a multi-day programme. Unknown dates/times, cost, venue and
+eligibility stay absent or blank; unknown cost does not mean free. Keep structured
+details consistent with the body. Registration/details links use HTTP(S).
+
+Activities support multiple tags, following the same target-language topic
+conventions as Articles. Use subjects that help people discover the activity,
+such as CV, Interviews or their established Chinese labels. Current, uncertain
+and past states are calculated from the actual dates, not authored as marketing
+claims. An ended activity does not prove that an external booking page is closed.
+
+## Images and body
+
+Use supplied or approved repository images. Put originals in `media/images/`
+with safe filenames, and reference them as
+`/nottinghamshire-jobs/media/images/filename.jpg`. Cover and inline images need
+meaningful alt text. Do not put local computer paths or private participant
+information in public content.
+
+The build prepares image dimensions and responsive WebP variants automatically.
+Keep originals; do not author the generated paths. Prefer ordinary Markdown
+headings, paragraphs, lists and links. Unsupported raw HTML, scripts, forms and
+iframes are rejected. Keep supplied final copy unless an edit was requested.
+
+## Prepare and publish
+
+1. Read the target entry or existing topics and the supplied factual material.
+2. Prepare the requested entry/entries and any images. Show a draft when asked;
+   publish when instructed. Never invent a missing fact.
+3. Check the content diff, YAML, language, metadata/body agreement, links and images.
+   With a local Python environment, install `scripts/requirements-editorial.txt`
+   and run `py -X utf8 scripts/prepare_editorial.py --check`.
+4. Use existing GitHub access to submit the approved source change. Several entries
+   can reach main together in one batch/build; a single entry remains supported.
+   Anthony may complete a necessary merge or GitHub web/mobile step.
+5. Follow the exact revision's Actions run, then check the public entry, its
+   language archive, image and registration/details link. Distinguish saved source,
+   a passing build and a verified live page.
+
+The current production publisher starts on a push to main. A change on another
+branch is not live. Follow the [publishing runbook](PAGES_RUNBOOK.md) for verification
+and recovery; never change publisher settings to force an entry online.
+
+Repository branches and committed drafts are public, even before publication.
+Keep private material out of this repository. The generated image directory and
+`_data/editorial_images.json` are build output, not additional content to maintain.

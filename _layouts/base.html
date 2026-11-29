@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FBAB6B">
+  {% if page.summary or page.intro %}<meta name="description" content="{{ page.summary | default: page.intro | escape }}">{% endif %}
   <title>{{ page.title | escape }} | Transform Jobs | Transform Training</title>
   <link rel="icon" href="{{ '/logo_wbg.jpg' | relative_url }}" type="image/jpeg">
   <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
   <script src="{{ '/locale.js' | relative_url }}" defer></script>
-  {% if page.section == 'articles' and page.layout == 'archive' %}<script src="{{ '/articles.js' | relative_url }}" defer></script>{% endif %}
-  {% if page.section == 'activities' %}<script src="{{ '/activities.js' | relative_url }}" defer></script>{% endif %}
+  <script src="{{ '/articles.js' | relative_url }}" defer></script>
+  <script src="{{ '/activities.js' | relative_url }}" defer></script>
+  <script src="{{ '/editorial.js' | relative_url }}" defer></script>
 </head>
-<body>
+<body class="editorial-site">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">{% if page.locale == 'zh-Hant' %}跳至主要內容{% else %}Skip to main content{% endif %}</a>
 <div class="site">
   <header class="site-header"><div class="site-header__inner page-width">
@@ -28,5 +30,5 @@
   {{ content }}
   {% include editorial-footer.html %}
 </div>
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cf190a01d4624debbc4128a92c9a0d2f"}'></script>
+<script type='module' async src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cf190a01d4624debbc4128a92c9a0d2f"}'></script>
 </body></html>

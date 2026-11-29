@@ -254,7 +254,7 @@ Follow the [publishing and recovery runbook](PAGES_RUNBOOK.md) for routine
 content publication, deployment verification and recovery. Initial commissioning
 is complete; its original sequence remains in Git history and is not a checklist
 to repeat for each content update. Changes to the publisher, Pages settings or
-CMS permissions still require their own applicable review and Anthony's approval.
+repository permissions still require their own applicable review and Anthony's approval.
 
 Every approved main push, including an ordinary one-file
 weekly Jobs merge, attempts `Publish verified Pages`: build → editorial/public
@@ -294,3 +294,33 @@ All four public sections include the same Cloudflare Web Analytics beacon: Jobs 
 - `.github/workflows/validate-source-pr.yml` — source-change regression checks; it does not run for a routine `jobs.csv`-only Job Update.
 - `scripts/validate_job_update.py` — whole-file structural/security validator.
 - `tests/` — Python validator tests plus Node standard-library parser/search/render/link regression tests.
+
+
+## Articles and Activities
+
+Editorial content lives in the existing four Markdown collections.
+[EDITOR_GUIDE.md](EDITOR_GUIDE.md) and
+[scripts/editorial_schema.json](scripts/editorial_schema.json) own the format.
+The repository editorial skill and the
+[Codex/ChatGPT distribution packages](editorial-packages/README.md) support
+individual or batch updates through existing GitHub access.
+
+Archives provide category/topic browsing, search and lightweight pagination.
+Activities use London time to distinguish current, uncertain and past entries
+without a new build. English and Traditional Chinese remain independent streams.
+Complete entries remain readable when JavaScript is disabled.
+
+The shared build validates frontmatter and prepares responsive image variants
+before Jekyll, then verifies the generated HTML and protected public assets.
+Local content/image preparation requires Python and the declared dependencies:
+
+```powershell
+py -m pip install -r scripts/requirements-editorial.txt
+py -X utf8 scripts/prepare_editorial.py --check
+```
+
+A source server can check Jobs and Support; editorial browser QA requires actual
+Jekyll output. Use the non-deploying CI artifact on hosts without Jekyll.
+Pages CMS is no longer an editing dependency. After the replacement is accepted
+and deployed, Anthony can remove its access to this repository in the GitHub
+App settings; source removal does not itself revoke that access.
