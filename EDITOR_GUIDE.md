@@ -11,8 +11,14 @@ Use the same source format for a single entry or a batch.
 | Article | `_articles_en/` | `_articles_zh/` |
 | Activity | `_activities_en/` | `_activities_zh/` |
 
-English and Traditional Chinese are independently authored. Create or translate
-both only when requested. Keep an existing entry's filename when editing it.
+Prepare both English and Traditional Chinese by default for new entries and
+updates, including when supplied copy is in only one language. A single-language
+request from Anthony overrides this default. The versions are stored separately:
+find existing counterparts by subject or Activity registration URL, update both,
+and create a missing counterpart for the requested item. Keep facts and supplied
+image references consistent, with natural translated copy, categories/tags and
+alt text. Preserve names, addresses and links. This does not require translating
+unrelated historical entries. Keep each existing entry's filename when editing it.
 The filename determines its stable public address, even if the title changes.
 New files use an unused `YYYY-MM-DD-HH-MM-SS.md` filename.
 

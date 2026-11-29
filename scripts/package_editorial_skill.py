@@ -8,10 +8,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'nottinghamshire-editorial'
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 REPO = 'https://github.com/transformstepstowardswork/nottinghamshire-jobs/blob/main/'
 
-PROJECT_INSTRUCTIONS = '''Use the Nottinghamshire editorial skill to create, edit or publish Transform Jobs Articles and Activities in transformstepstowardswork/nottinghamshire-jobs. Read the repository's current EDITOR_GUIDE.md and scripts/editorial_schema.json through the existing GitHub tools. Follow the requested language and draft/publication endpoint. Use the same files for individual or batch updates. Preserve factual unknowns, attribution, stable entry filenames and supplied wording. Anthony can complete a necessary publishing step through GitHub web/mobile. Use the existing Pages workflow and distinguish saved source, successful build and verified live content. The repository and its existing publishing path are the content authority.\n'''
+PROJECT_INSTRUCTIONS = '''Use the Nottinghamshire editorial skill to create, edit or publish Transform Jobs Articles and Activities in transformstepstowardswork/nottinghamshire-jobs. Read the repository's current EDITOR_GUIDE.md and scripts/editorial_schema.json through the existing GitHub tools. Prepare or update both English and Traditional Chinese by default, even when supplied copy is in one language; do only one language when Anthony explicitly requests it. Find existing counterparts by subject or Activity registration URL, preserve each filename/URL, and keep both versions factually consistent. Honour the requested draft/publication endpoint. Use the same files for individual or batch updates. Preserve factual unknowns, attribution and supplied wording in its original language. Anthony can complete a necessary publishing step through GitHub web/mobile. Use the existing Pages workflow and distinguish saved source, successful build and verified live content. The repository and its existing publishing path are the content authority.\n'''
 
 EXAMPLES = '''# Editorial examples
 
@@ -45,14 +45,25 @@ tags: [CV, Job seeking]
 The example deliberately has no invented event date, venue, cost or booking link.
 Add those fields only from supplied facts. Quote HH:MM times; use London time.
 
-## Batch request
+## Normal bilingual request
 
-"Prepare these two Articles and this Activity in Traditional Chinese, preserving
+"Update this Activity using the supplied Chinese text and poster."
+
+Find both existing language entries using the Activity's registration URL. Keep
+each filename/URL, update the supplied Chinese copy and the English counterpart,
+and use the same factual event details and poster with language-appropriate alt
+text. Create a missing language counterpart if needed. Review both in one change;
+do not leave the English entry stale because the source copy was Chinese.
+
+## Explicit single-language batch request
+
+"Prepare these two Articles and this Activity in Traditional Chinese only, preserving
 the supplied dates and links. Let me review the drafts, then publish them together."
 
 Read existing target-language topics, prepare separate Markdown files, review the
-whole batch, and use one combined authorised main change/build. Do not silently
-create English copies. An edit preserves the existing filename and URL.
+whole batch, and use one combined authorised main change/build. Here the explicit
+Chinese-only request overrides the normal bilingual default. An edit preserves
+the existing filename and URL.
 '''
 
 
