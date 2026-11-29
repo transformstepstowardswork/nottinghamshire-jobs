@@ -54,7 +54,7 @@ def check_production(workflow, gate):
     require(gate_steps[2]['run'] == 'python scripts/prepare_editorial.py', 'validate source and derive images before Jekyll')
     require(gate_steps[3]['uses'] == 'actions/jekyll-build-pages@v1', 'official Pages Jekyll builder')
     require(gate_steps[3]['with'] == {'source': './', 'destination': './_site', 'build_revision': '${{ github.event.pull_request.head.sha || github.sha }}'}, 'immutable source revision and one destination')
-    require([s['run'] for s in gate_steps[4:]] == ['python scripts/editorial_links.py _site', 'python scripts/verify_editorial_html.py _site', 'python scripts/verify_public_site.py _site'], 'link destinations are set before real output passes both verifiers and upload')
+    require([s['run'] for s in gate_steps[4:]] == ['sudo python3 scripts/editorial_links.py _site', 'python scripts/verify_editorial_html.py _site', 'python scripts/verify_public_site.py _site'], 'link destinations are set before real output passes both verifiers and upload')
     for step in gate_steps:
         require(not any(key in step for key in ('if', 'continue-on-error')), 'shared gate must fail closed')
     deploy_steps = deploy['steps']

@@ -21,7 +21,8 @@ runs:
         build_revision: ${{ github.event.pull_request.head.sha || github.sha }}
     - name: Set editorial link destinations
       shell: bash
-      run: python scripts/editorial_links.py _site
+      # The official Jekyll container writes root-owned output on the runner.
+      run: sudo python3 scripts/editorial_links.py _site
     - name: Verify generated editorial HTML
       shell: bash
       run: python scripts/verify_editorial_html.py _site
