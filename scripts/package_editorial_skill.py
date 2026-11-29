@@ -8,10 +8,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'nottinghamshire-editorial'
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 REPO = 'https://github.com/transformstepstowardswork/nottinghamshire-jobs/blob/main/'
 
-PROJECT_INSTRUCTIONS = '''Use the Nottinghamshire editorial skill to create, edit or publish Transform Jobs Articles and Activities in transformstepstowardswork/nottinghamshire-jobs. Read the repository's current EDITOR_GUIDE.md and scripts/editorial_schema.json through the existing GitHub tools. Prepare or update both English and Traditional Chinese by default, even when supplied copy is in one language; do only one language when Anthony explicitly requests it. Find existing counterparts by subject or Activity registration URL, preserve each filename/URL, and keep both versions factually consistent. Honour the requested draft/publication endpoint. Use the same files for individual or batch updates. Preserve factual unknowns, attribution and supplied wording in its original language. Anthony can complete a necessary publishing step through GitHub web/mobile. Use the existing Pages workflow and distinguish saved source, successful build and verified live content. The repository and its existing publishing path are the content authority.\n'''
+PROJECT_INSTRUCTIONS = '''Use the Nottinghamshire editorial skill to create, edit or publish Transform Jobs Articles and Activities in transformstepstowardswork/nottinghamshire-jobs. Read the repository's current EDITOR_GUIDE.md and scripts/editorial_schema.json through the existing GitHub tools. Prepare or update both English and Traditional Chinese by default, even when supplied copy is in one language; do only one language when Anthony explicitly requests it. Find existing counterparts by subject or Activity registration URL, preserve each filename/URL, and keep both versions factually consistent. External web links open in a new tab; ordinary internal links stay in the same tab, with the My Next Step walkthrough retaining its new-tab exception. The shared build applies this to Markdown links. Honour the requested draft/publication endpoint. Use the same files for individual or batch updates. Preserve factual unknowns, attribution and supplied wording in its original language. Anthony can complete a necessary publishing step through GitHub web/mobile. Use the existing Pages workflow and distinguish saved source, successful build and verified live content. The repository and its existing publishing path are the content authority.\n'''
 
 EXAMPLES = '''# Editorial examples
 

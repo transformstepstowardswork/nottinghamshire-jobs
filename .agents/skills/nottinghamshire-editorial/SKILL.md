@@ -2,7 +2,7 @@
 name: nottinghamshire-editorial
 description: Create, edit and publish Transform Jobs Articles and Activities from supplied notes, flyers, text, images or sources in English and Traditional Chinese. Use for this repository's editorial content, including individual or batch updates; excludes weekly vacancy collection and website development.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Nottinghamshire Articles and Activities
@@ -67,6 +67,13 @@ paths begin `/nottinghamshire-jobs/media/images/`. Keep originals; the build
 creates smaller variants automatically. Prefer ordinary Markdown, safe links and
 no embedded scripts, forms or iframes. Do not include confidential participant
 material in this public repository.
+
+External HTTP(S) links open in a new tab with `rel="noopener noreferrer"`.
+Ordinary internal links and contents anchors stay in the same tab. Preserve the
+My Next Step walkthrough's new-tab exception because it has no return navigation.
+Write normal Markdown links; the shared build applies this policy to generated
+editorial pages, including registration and credit links. Check the resulting
+destinations during publication verification.
 
 ## Work in Codex or ChatGPT
 

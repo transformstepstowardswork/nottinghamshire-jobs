@@ -19,6 +19,9 @@ runs:
         source: ./
         destination: ./_site
         build_revision: ${{ github.event.pull_request.head.sha || github.sha }}
+    - name: Set editorial link destinations
+      shell: bash
+      run: python scripts/editorial_links.py _site
     - name: Verify generated editorial HTML
       shell: bash
       run: python scripts/verify_editorial_html.py _site

@@ -31,6 +31,19 @@ The [machine-readable schema](scripts/editorial_schema.json) owns field names an
 types. This guide owns their editorial meaning. Existing content and the actual
 source material supply facts.
 
+## Links
+
+External web links open in a new tab. Ordinary links within this site and page
+anchors stay in the same tab. The My Next Step walkthrough is an explicit
+new-tab exception because it has no return navigation. Email and telephone links
+keep their normal handling.
+
+Use normal Markdown links. After Jekyll renders Articles and Activities, the
+shared build adds `target="_blank"` and `rel="noopener noreferrer"` to external
+web links, including body, registration and source-credit links. This works
+without JavaScript and applies to existing entries too. Check both an external
+destination and internal navigation when verifying publication.
+
 ## Article fields
 
 Required: `title` and `date` (actual publication date, `YYYY-MM-DD`).

@@ -155,7 +155,10 @@ publisher; branch saves are not public deployments.
 
 The shared build installs scripts/requirements-editorial.txt, validates
 frontmatter and generates responsive image metadata/variants before Jekyll.
-Generated HTML must still pass both verifiers before upload. The main-only
+After Jekyll, scripts/editorial_links.py sets external web links to a new tab
+with noopener/noreferrer and keeps ordinary internal links in the same tab.
+The My Next Step walkthrough retains its new-tab exception. Generated HTML
+must still pass both verifiers, including the editorial link policy, before upload. The main-only
 trigger, immutable revision, downstream artifact and freshness check remain.
 
 CMS configuration removal is separate from removing the installed GitHub App's

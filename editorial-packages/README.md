@@ -36,4 +36,4 @@ py -X utf8 scripts/package_editorial_skill.py
 Both ZIPs contain a single skill folder and a manifest with per-file hashes.
 SHA256SUMS checks the whole archives. A packaged guide supports offline drafting;
 read the current repository guide/schema before publication. Package version is
-1.0.1 and editorial schema version is 1.
+1.0.2 and editorial schema version is 1.
