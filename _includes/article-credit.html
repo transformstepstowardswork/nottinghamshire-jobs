@@ -3,7 +3,9 @@
 {% assign credit_url = include.url | default: '' | strip %}
 {% assign credit_scheme8 = credit_url | slice: 0, 8 | downcase %}
 {% assign credit_scheme7 = credit_url | slice: 0, 7 | downcase %}
-{% assign registered = site.data.columnists | where: 'id', page.author_id | where: 'approved', true | first %}
+{% assign registered = nil %}
+{% assign credit_author_id = page.author_id | default: '' | strip %}
+{% if credit_author_id != '' %}{% assign registered = site.data.columnists | where: 'id', credit_author_id | where: 'approved', true | first %}{% endif %}
 {% if credit_author == '' and registered %}{% assign credit_author = registered.locales[page.locale].display_name | default: registered.display_name %}{% endif %}
 {% if credit_author != '' or credit_source != '' %}
 {% capture credit_markup %}{% include columnist-credit.html item=page %}{% endcapture %}

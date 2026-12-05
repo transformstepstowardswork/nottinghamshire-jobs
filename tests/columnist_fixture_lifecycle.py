@@ -1,6 +1,7 @@
 """Install and inspect synthetic columnist content in CI only, never production."""
 import json
 from pathlib import Path
+import re
 import sys
 
 import yaml
@@ -53,6 +54,21 @@ def check():
         empty = (root / route / 'empty-writer/index.html').read_text(encoding='utf-8')
         assert ('once published' if locale == 'en' else '刊登後') in empty
         assert not (root / route / 'unreleased').exists()
+    # A populated registry must never supply authorship or links to legacy entries.
+    legacy = (root / 'articles/en/sample-2/index.html').read_text(encoding='utf-8')
+    assert '<span>By Alex &lt;Writer&gt; &amp; Co</span>' in legacy
+    for name in ('untagged', 'blank-credit', 'url-only'):
+        html = (root / f'articles/en/{name}/index.html').read_text(encoding='utf-8')
+        assert 'class="article-credit"' not in html, f'Invented legacy authorship: {name}'
+    archive = (root / 'articles/index.html').read_text(encoding='utf-8')
+    legacy_cards = re.findall(r'<article\b[^>]*data-title="English synthetic sample".*?</article>', archive, re.S)
+    assert legacy_cards, 'Legacy credited card fixture missing'
+    for card in legacy_cards:
+        assert 'By Alex &lt;Writer&gt; &amp; Co</p>' in card
+        assert '/columnists/fixture-writer/' not in card, 'Legacy author acquired a columnist link'
+    uncredited_cards = re.findall(r'<article\b[^>]*data-title="Untagged English fixture".*?</article>', archive, re.S)
+    assert uncredited_cards, 'Legacy uncredited card fixture missing'
+    assert all('class="article-credit"' not in card and 'data-author=""' in card for card in uncredited_cards)
     print('Static bilingual columnist profiles, automatic lists, credits, sources, approval and empty states verified.')
 
 
