@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 import yaml
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from test_columnists import columnist, contribution
 
 
