@@ -7,7 +7,8 @@
     <h2><a href="{{ include.item.url | relative_url }}">{{ include.item.title | escape }}</a></h2>
     {% if page.section == 'activities' %}<p class="editorial-meta">{% if include.item.start_time %}<span>{{ include.item.start_time | escape }} ({{ ui.london }})</span>{% endif %}{% if include.item.cost %}<span>{{ include.item.cost | escape }}</span>{% endif %}</p>{% if include.item.venue %}<p class="editorial-venue">{{ include.item.venue | escape }}</p>{% endif %}{% endif %}
     {% assign card_author = include.item.author_name | default: '' | strip %}
-    {% if page.section == 'articles' %}{% if card_author != '' or card_registered %}<p class="article-credit">{% if page.locale == 'zh-Hant' %}作者：{% else %}By {% endif %}{% include columnist-credit.html item=include.item %}</p>{% endif %}{% endif %}
+    {% capture card_credit_markup %}{% include columnist-credit.html item=include.item %}{% endcapture %}
+    {% if page.section == 'articles' %}{% if card_author != '' or card_registered %}<p class="article-credit">{% if page.locale == 'zh-Hant' %}作者：{% else %}By {% endif %}{{ card_credit_markup | strip }}</p>{% endif %}{% endif %}
     {% if include.item.summary %}<p class="editorial-summary">{{ include.item.summary | escape }}</p>{% endif %}
     {% if include.item.tags %}<div class="article-tags" aria-label="{{ ui.topics | escape }}">{% include article-tags.html tags=include.item.tags %}</div>{% endif %}
   </div>
