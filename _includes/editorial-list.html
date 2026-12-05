@@ -1,0 +1,22 @@
+  {% if items.size > 0 %}
+  <div class="editorial-controls" hidden>
+    {% if page.section == 'articles' %}
+    <nav class="editorial-categories" aria-label="{{ ui.categories | escape }}">
+      <a href="{{ page.url | relative_url }}" class="category-link" data-category-choice="">{{ ui.all_articles }}</a>
+      {% assign groups = items | group_by: 'category' | sort: 'name' %}
+      {% for group in groups %}{% unless group.name == '' %}<a class="category-link" href="{{ page.url | relative_url }}?category={{ group.name | url_encode | escape }}" data-category-choice="{{ group.name | escape }}">{{ group.name | escape }} <span class="category-count">{{ group.items.size }}</span></a>{% endunless %}{% endfor %}
+    </nav>
+    {% endif %}
+    <div class="editorial-filter-row">
+      <div class="editorial-search"><label for="editorial-search">{{ ui.search }}</label><div class="editorial-search-field"><input id="editorial-search" type="search" placeholder="{{ ui.search_placeholder | escape }}" autocomplete="off"><button type="button" id="editorial-search-clear" aria-label="{{ ui.clear_search | escape }}" hidden>×</button></div></div>
+      {% if page.section == 'activities' %}<div class="editorial-select"><label for="editorial-status">{{ ui.status }}</label><select id="editorial-status"><option value="upcoming">{{ ui.upcoming }}</option><option value="all">{{ ui.all_activities }}</option><option value="uncertain">{{ ui.uncertain }}</option><option value="past">{{ ui.past }}</option></select></div>{% endif %}
+      <div class="editorial-select"><label for="editorial-topic">{{ ui.topics }}</label><select id="editorial-topic"><option value="">{{ ui.all_topics }}</option></select></div>
+      <button type="button" class="editorial-reset" id="editorial-reset">{{ ui.reset }}</button>
+    </div>
+    <p class="editorial-results" id="editorial-results" role="status" aria-live="polite"></p>
+  </div>
+  <p class="editorial-nojs">{{ ui.nojs }}</p>
+  <p class="editorial-empty" id="editorial-no-results" hidden>{{ ui.no_results }}</p>
+  <div class="editorial-list" id="{% if page.section == 'articles' %}article-list{% else %}events-all{% endif %}">{% for item in items %}{% include editorial-card.html item=item %}{% endfor %}</div>
+  <nav class="editorial-pagination" aria-label="{{ ui.pagination | escape }}" hidden><a href="{{ page.url | relative_url }}" id="editorial-previous">{{ ui.previous }}</a><span id="editorial-page-number"></span><a href="{{ page.url | relative_url }}" id="editorial-next">{{ ui.next }}</a></nav>
+  {% endif %}

@@ -9,6 +9,12 @@ const entries = [
 ];
 const all = () => readState('');
 
+test('credited authors are searchable alongside existing categories and topics', () => {
+  const credited = [{ ...entries[0], author: 'Writer 香港' }, entries[1]];
+  assert.equal(selectEntries(credited, { ...all(), q: 'writer 香港', tag: 'CV' }).total, 1);
+  assert.equal(selectEntries(credited, { ...all(), q: 'writer', category: 'Skills and careers' }).total, 0);
+});
+
 test('category, topic and all search terms apply together across the whole collection', () => {
   const result = selectEntries(entries, { ...all(), category: 'job seeking', tag: ' cv ', q: 'workshop EXPERIENCE' });
   assert.deepEqual(result.visible, [entries[0]]);

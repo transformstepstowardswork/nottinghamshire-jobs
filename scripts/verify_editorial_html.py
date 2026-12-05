@@ -14,7 +14,7 @@ BASE = '/nottinghamshire-jobs/'
 VOID = {'meta', 'link', 'img', 'br', 'hr', 'input'}
 TAGS = set('html head body title meta link script a div span header nav main section article aside footer address p h1 h2 h3 h4 h5 h6 ul ol li blockquote em strong b i s del code pre br hr img time dl dt dd table thead tbody tr th td label input select option button details summary'.split())
 COMMON = {'class', 'id', 'lang', 'title', 'hidden', 'aria-label', 'aria-current', 'aria-hidden', 'aria-describedby', 'data-i18n', 'data-i18n-aria-label', 'data-locale-link', 'data-section-link', 'data-lang-option', 'data-content-locale', 'data-content-section', 'data-site-base', 'data-event', 'data-start', 'data-end', 'data-end-time'}
-COMMON |= {'data-entry', 'data-title', 'data-summary', 'data-category', 'data-tags', 'data-editorial-browser', 'data-editorial-detail', 'data-editorial-back', 'data-event-ended', 'data-ui', 'data-category-choice'}
+COMMON |= {'data-entry', 'data-title', 'data-summary', 'data-category', 'data-tags', 'data-editorial-browser', 'data-editorial-detail', 'data-editorial-back', 'data-event-ended', 'data-ui', 'data-category-choice', 'data-author', 'data-language-page'}
 ATTRS = {
     'a': {'href', 'target', 'rel'}, 'img': {'src', 'alt', 'width', 'height', 'loading', 'decoding', 'srcset', 'sizes'}, 'time': {'datetime'},
     'meta': {'charset', 'name', 'content'}, 'link': {'href', 'rel', 'type'},

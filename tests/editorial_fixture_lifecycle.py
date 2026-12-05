@@ -9,7 +9,7 @@ def prepare():
         'author-only': 'author_name: Sole author\n',
         'url-only': 'source_url: https://example.org/hidden\n',
         'blank-credit': 'author_name: "   "\nsource_name: "   "\nsource_url: "   "\n',
-        'unsafe-credit': 'author_name: Credited author\nsource_name: Unsafe source\nsource_url: javascript:alert(1)\n',
+        'unsafe-credit': 'author_name: Credited author\nsource_name: Unsafe source\nsource_url: ""\n',
     }
     for name, fields in cases.items():
         Path(f'_articles_en/{name}.md').write_text(

@@ -1,4 +1,18 @@
 en:
+  guest_columnists: Guest columnists
+  columnist_navigation: Article navigation
+  back_articles: ← Back to Articles
+  columnists_empty: Our guest columnists will be introduced here soon.
+  author_empty: This author's articles will appear here once published.
+  author_articles: Articles by this author
+  published_article: published article
+  published_articles: published articles
+  profile_on: Visit profile on
+  more_by_author: View all articles by this author
+  guest_contribution: Guest columnist
+  contribution_notice: About this contribution
+  original_notice: Republished with the author's permission. The Chinese text is unchanged.
+  adaptation_notice: Republished with the author's permission. The English version has been adapted from the original Chinese article by Transform Jobs.
   search: Search
   search_placeholder: Search titles, summaries and topics
   clear_search: Clear search
@@ -34,6 +48,20 @@ en:
   london: London time
   nojs: All entries are listed below. Search and filters are available with JavaScript.
 zh-Hant:
+  guest_columnists: 客席專欄作者
+  columnist_navigation: 文章導覽
+  back_articles: ← 返回文章
+  columnists_empty: 我們將在這裡介紹客席專欄作者。
+  author_empty: 這位作者的文章將於刊登後在此顯示。
+  author_articles: 這位作者的文章
+  published_article: 篇已刊登文章
+  published_articles: 篇已刊登文章
+  profile_on: 瀏覽作者的個人檔案：
+  more_by_author: 瀏覽這位作者的所有文章
+  guest_contribution: 客席專欄作者
+  contribution_notice: 轉載說明
+  original_notice: 本文經原作者授權轉載，中文內容保留原文，未經修改。
+  adaptation_notice: 本文經原作者授權轉載，英文版本由 Transform Jobs 根據中文原文改編。
   search: 搜尋
   search_placeholder: 搜尋標題、簡介及主題
   clear_search: 清除搜尋

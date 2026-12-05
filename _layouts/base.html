@@ -23,8 +23,8 @@
       <a href="{{ '/articles/' | relative_url }}{% if page.locale == 'zh-Hant' %}zh-hant/{% endif %}" data-section-link="articles" data-i18n="nav.articles" {% if page.section == 'articles' %}aria-current="page"{% endif %}>{% if page.locale == 'zh-Hant' %}文章{% else %}Articles{% endif %}</a>
       <a href="{{ '/activities/' | relative_url }}{% if page.locale == 'zh-Hant' %}zh-hant/{% endif %}" data-section-link="activities" data-i18n="nav.activities" {% if page.section == 'activities' %}aria-current="page"{% endif %}>{% if page.locale == 'zh-Hant' %}活動{% else %}Activities{% endif %}</a>
     </nav><nav class="language-switch" aria-label="Language selector" data-i18n-aria-label="language.selector"><span class="language-switch__label" data-i18n="language.label">{% if page.locale == 'zh-Hant' %}語言：{% else %}Language:{% endif %}</span>
-      <a href="{{ '/' | append: page.section | append: '/' | relative_url }}" data-lang-option="en" {% if page.locale != 'zh-Hant' %}aria-current="true"{% endif %}>English</a><span aria-hidden="true">/</span>
-      <a href="{{ '/' | append: page.section | append: '/zh-hant/' | relative_url }}" data-lang-option="zh-Hant" {% if page.locale == 'zh-Hant' %}aria-current="true"{% endif %}>繁體中文</a>
+      <a href="{% if page.alternate_en %}{{ page.alternate_en | relative_url }}{% else %}{{ '/' | append: page.section | append: '/' | relative_url }}{% endif %}" data-lang-option="en"{% if page.alternate_en %} data-language-page{% endif %} {% if page.locale != 'zh-Hant' %}aria-current="true"{% endif %}>English</a><span aria-hidden="true">/</span>
+      <a href="{% if page.alternate_zh %}{{ page.alternate_zh | relative_url }}{% else %}{{ '/' | append: page.section | append: '/zh-hant/' | relative_url }}{% endif %}" data-lang-option="zh-Hant"{% if page.alternate_zh %} data-language-page{% endif %} {% if page.locale == 'zh-Hant' %}aria-current="true"{% endif %}>繁體中文</a>
     </nav></div>
   </div></header>
   {{ content }}

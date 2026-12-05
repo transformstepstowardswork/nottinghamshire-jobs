@@ -1,0 +1,6 @@
+{% if page.contribution %}
+<aside class="contribution-notice" aria-label="{{ ui.contribution_notice | escape }}">
+  <p>{{ ui.guest_contribution }} · {% if page.contribution == 'adaptation' %}{{ ui.adaptation_notice }}{% else %}{{ ui.original_notice }}{% endif %}</p>
+  {% if page.author_id %}{% assign author_path = '/articles/columnists/' %}{% if page.locale == 'zh-Hant' %}{% assign author_path = '/articles/zh-hant/columnists/' %}{% endif %}<p><a href="{{ author_path | append: page.author_id | append: '/' | relative_url }}">{{ ui.more_by_author }}</a></p>{% endif %}
+</aside>
+{% endif %}

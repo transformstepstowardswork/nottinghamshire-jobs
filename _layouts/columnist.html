@@ -1,0 +1,18 @@
+---
+layout: base
+---
+{% assign ui = site.data.editorial_ui[page.locale] %}
+{% assign author = site.data.columnists | where: 'id', page.columnist_id | first %}
+{% assign local = author.locales[page.locale] %}
+{% assign articles_root = '/articles/' %}{% if page.locale == 'zh-Hant' %}{% assign articles_root = '/articles/zh-hant/' %}{% endif %}
+{% assign items = site[page.article_collection] | where: 'author_id', author.id | sort: 'date' | reverse %}
+<main id="main-content" class="page-width editorial-page" data-editorial-browser data-ui="{{ ui | jsonify | escape }}">
+  <nav class="columnist-navigation" aria-label="{{ ui.columnist_navigation | escape }}"><a href="{{ articles_root | relative_url }}">{{ ui.back_articles }}</a><a href="{{ articles_root | append: 'columnists/' | relative_url }}">{{ ui.guest_columnists }}</a></nav>
+  <header class="editorial-intro columnist-profile">
+    {% include editorial-image.html src=author.profile_image alt=local.image_alt class='columnist-photo' thumbnail=true %}
+    <div><h1>{{ local.display_name | default: author.display_name | escape }}</h1><p class="lede">{{ local.headline | escape }}</p><p class="columnist-biography">{{ local.biography | escape | newline_to_br }}</p><p><a href="{{ author.profile_url | escape }}">{{ ui.profile_on }} {{ author.profile_platform | escape }}</a></p></div>
+  </header>
+  <h2>{{ ui.author_articles }}</h2>
+  {% if items.size == 0 %}<p class="editorial-empty">{{ ui.author_empty }}</p>{% endif %}
+  {% include editorial-list.html %}
+</main>

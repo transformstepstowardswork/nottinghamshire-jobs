@@ -3,6 +3,9 @@
 {% assign credit_url = include.url | default: '' | strip %}
 {% assign credit_scheme8 = credit_url | slice: 0, 8 | downcase %}
 {% assign credit_scheme7 = credit_url | slice: 0, 7 | downcase %}
+{% assign registered = site.data.columnists | where: 'id', page.author_id | where: 'approved', true | first %}
+{% if credit_author == '' and registered %}{% assign credit_author = registered.locales[page.locale].display_name | default: registered.display_name %}{% endif %}
 {% if credit_author != '' or credit_source != '' %}
-<p class="article-credit">{% if credit_author != '' %}<span>{% if page.locale == 'zh-Hant' %}作者：{% else %}By {% endif %}{{ credit_author | escape }}</span>{% endif %}{% if credit_author != '' and credit_source != '' %} · {% endif %}{% if credit_source != '' %}<span>{% if page.locale == 'zh-Hant' %}來源：{% else %}Source: {% endif %}{% if credit_scheme8 == 'https://' or credit_scheme7 == 'http://' %}<a href="{{ credit_url | escape }}">{{ credit_source | escape }}</a>{% else %}{{ credit_source | escape }}{% endif %}</span>{% endif %}</p>
+{% capture credit_markup %}{% include columnist-credit.html item=page %}{% endcapture %}
+<p class="article-credit">{% if credit_author != '' %}<span>{% if page.locale == 'zh-Hant' %}作者：{% else %}By {% endif %}{{ credit_markup | strip }}</span>{% endif %}{% if credit_author != '' and credit_source != '' %} · {% endif %}{% if credit_source != '' %}<span>{% if page.locale == 'zh-Hant' %}{% if page.contribution %}原文來源：{% else %}來源：{% endif %}{% else %}{% if page.contribution %}Original source: {% else %}Source: {% endif %}{% endif %}{% if credit_scheme8 == 'https://' or credit_scheme7 == 'http://' %}<a href="{{ credit_url | escape }}">{{ credit_source | escape }}</a>{% else %}{{ credit_source | escape }}{% endif %}</span>{% endif %}</p>
 {% endif %}

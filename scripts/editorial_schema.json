@@ -1,18 +1,158 @@
 {
-  "version": 1,
+  "version": 2,
   "collections": {
-    "_articles_en": {"section": "articles", "locale": "en", "required": ["title", "date"]},
-    "_articles_zh": {"section": "articles", "locale": "zh-Hant", "required": ["title", "date"]},
-    "_activities_en": {"section": "activities", "locale": "en", "required": ["title"]},
-    "_activities_zh": {"section": "activities", "locale": "zh-Hant", "required": ["title"]}
+    "_articles_en": {
+      "section": "articles",
+      "locale": "en",
+      "required": [
+        "title",
+        "date"
+      ]
+    },
+    "_articles_zh": {
+      "section": "articles",
+      "locale": "zh-Hant",
+      "required": [
+        "title",
+        "date"
+      ]
+    },
+    "_activities_en": {
+      "section": "activities",
+      "locale": "en",
+      "required": [
+        "title"
+      ]
+    },
+    "_activities_zh": {
+      "section": "activities",
+      "locale": "zh-Hant",
+      "required": [
+        "title"
+      ]
+    }
   },
-  "text_fields": ["title", "summary", "category", "image", "image_alt", "author_name", "source_name", "source_url", "start_time", "end_time", "venue", "organiser", "eligibility", "cost", "registration_url"],
-  "date_fields": ["date", "start_date", "end_date"],
-  "list_fields": ["tags"],
+  "text_fields": [
+    "title",
+    "summary",
+    "category",
+    "image",
+    "image_alt",
+    "author_name",
+    "source_name",
+    "source_url",
+    "start_time",
+    "end_time",
+    "venue",
+    "organiser",
+    "eligibility",
+    "cost",
+    "registration_url",
+    "author_id",
+    "contribution"
+  ],
+  "date_fields": [
+    "date",
+    "start_date",
+    "end_date"
+  ],
+  "list_fields": [
+    "tags",
+    "source_parts"
+  ],
   "article_categories": {
-    "en": ["Job seeking", "Skills and careers", "Life and wellbeing", "Transform updates"],
-    "zh-Hant": ["求職", "技能與職涯", "生活與身心健康", "Transform 最新消息"]
+    "en": [
+      "Job seeking",
+      "Skills and careers",
+      "Life and wellbeing",
+      "Transform updates"
+    ],
+    "zh-Hant": [
+      "求職",
+      "技能與職涯",
+      "生活與身心健康",
+      "Transform 最新消息"
+    ]
   },
   "media_prefix": "/nottinghamshire-jobs/media/images/",
-  "body": "Markdown after the closing frontmatter delimiter. Field meanings and editorial judgement are in EDITOR_GUIDE.md."
+  "body": "Markdown after the closing frontmatter delimiter. Field meanings and editorial judgement are in EDITOR_GUIDE.md.",
+  "boolean_fields": [
+    "republication_permission",
+    "adaptation_permission"
+  ],
+  "article_contribution": {
+    "article_only": [
+      "author_id",
+      "contribution",
+      "republication_permission",
+      "adaptation_permission",
+      "source_parts"
+    ],
+    "author_id": "Optional stable lowercase URL-safe identifier of an approved registry entry; same identifier and filename in bilingual versions.",
+    "author_name": "Original supplied credit is preserved, including when different from registry display name. Required for contributions. Registry name is only a fallback when no credit is supplied.",
+    "contribution": {
+      "original": "Traditional Chinese original, preserved unchanged.",
+      "adaptation": "Faithful UK English adaptation from the Chinese original."
+    },
+    "required_with_author_id": [
+      "contribution"
+    ],
+    "required_with_contribution": [
+      "author_name",
+      "source_name",
+      "source_url",
+      "republication_permission"
+    ],
+    "republication_permission": "Boolean true only after permission for this article is confirmed. Registry approval is not permission.",
+    "adaptation_permission": "Boolean true required for adaptation, after permission covering English adaptation is confirmed.",
+    "source_parts": "Optional nonempty list of HTTP(S) part URLs in source order. source_url stays the opening-post URL.",
+    "pairing": "Use identical filenames for new bilingual contributions; existing entry URLs must never be renamed. Same-filename counterparts must use the same author_id."
+  },
+  "columnist_registry": {
+    "path": "_data/columnists.json",
+    "type": "array",
+    "required": [
+      "id",
+      "approved",
+      "display_name",
+      "profile_platform",
+      "profile_url",
+      "locales"
+    ],
+    "id": "Unique stable lowercase letters/digits with optional single hyphens; intended first real id: recruiterinuk.",
+    "approved": "Boolean; true only after Anthony approves public publication of both language profiles. False entries never appear or accept article references. Never store private or unapproved biography drafts in the public repository.",
+    "display_name": "Preferred credit; never translate without approval.",
+    "profile_platform": "Public platform name, e.g. Threads.",
+    "profile_url": "HTTP(S) public profile URL.",
+    "locales": {
+      "en": {
+        "required": [
+          "headline",
+          "biography"
+        ],
+        "optional": [
+          "display_name",
+          "image_alt"
+        ]
+      },
+      "zh-Hant": {
+        "required": [
+          "headline",
+          "biography"
+        ],
+        "optional": [
+          "display_name",
+          "image_alt"
+        ]
+      }
+    },
+    "localised_fields": "All values are plain text. headline is short professional background; biography is the author-approved introduction. Both language profiles are required; no silent language fallback.",
+    "optional": [
+      "profile_image",
+      "image_approved"
+    ],
+    "profile_image": "Approved original under /nottinghamshire-jobs/media/images/ with a safe filename and jpg/jpeg/png/webp/gif extension; local file must exist. No remote downloads.",
+    "image_approved": "Boolean true required with profile_image; both locales then require nonblank image_alt.",
+    "generation": "prepare_editorial.py generates ignored _columnists_en/ and _columnists_zh/ collections before Jekyll. Never edit generated pages or article lists."
+  }
 }

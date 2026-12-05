@@ -8,7 +8,7 @@ layout: base
     <header class="editorial-article__header">
       <p class="editorial-meta">{% if page.section == 'articles' %}{% if page.category %}<span>{{ page.category | escape }}</span>{% endif %}{% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.locale == 'zh-Hant' %}{{ page.date | date: '%Y年%-m月%-d日' }}{% else %}{{ page.date | date: '%-d %B %Y' }}{% endif %}</time>{% endif %}{% else %}{% if page.locale == 'zh-Hant' %}活動{% else %}Activity{% endif %}{% endif %}</p>
       <h1>{{ page.title | escape }}</h1>
-      {% if page.section == 'articles' %}{% include article-credit.html author=page.author_name source=page.source_name url=page.source_url %}{% endif %}
+      {% if page.section == 'articles' %}{% include article-credit.html author=page.author_name source=page.source_name url=page.source_url %}{% include contribution-notice.html %}{% endif %}
       {% if page.summary %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
       {% if page.tags %}<div class="article-tags" aria-label="{{ ui.topics | escape }}">{% include article-tags.html tags=page.tags %}</div>{% endif %}
     </header>

@@ -4,6 +4,10 @@ commonmark:
   extensions: [table, strikethrough, autolink, tagfilter]
   options: []
 collections:
+  columnists_en:
+    output: true
+  columnists_zh:
+    output: true
   articles_en:
     output: true
     permalink: /articles/en/:name/
