@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "recruiterinuk",
+    "approved": true,
+    "display_name": "Recruiter In UK | 職涯諮詢",
+    "profile_platform": "Threads",
+    "profile_url": "https://www.threads.com/@recruiterinuk",
+    "locales": {
+      "en": {
+        "headline": "Talent acquisition leader and career coach with 15 years of in-house recruitment experience",
+        "biography": "From working as a residential estate security guard in Hong Kong to leading recruitment in multinational organisations, Recruiter In UK brings 15 years of in-house recruitment experience across Asia-Pacific, Europe, the Middle East, Africa and the United States. He also holds an international coaching certification.\n\nDrawing on his recruitment experience in Hong Kong and the UK, he shares insights from both sides of the interview table, exploring recruitment decisions, interview techniques, job-seeking experiences and differences in workplace culture.\n\nThrough his guest column on Transform Jobs, he will share practical experiences and observations to help job seekers better understand UK employers' expectations and communicate their skills, experience and value more effectively."
+      },
+      "zh-Hant": {
+        "headline": "擁有15年企業內部招聘經驗的招聘主管及職涯教練",
+        "biography": "從香港的屋苑保安員，到跨國企業的招聘主管，Recruiter In UK 擁有15年企業內部招聘經驗，曾負責亞太區、歐洲、中東、非洲及美國市場的招聘工作，並獲得國際教練（Coaching）認證。\n\n憑藉在香港及英國的招聘經驗，他從企業招聘人員及求職者的不同角度，分享招聘決策背後的考慮、面試技巧、求職經驗，以及不同地區的職場文化。\n\n透過在 Transform Jobs 的專欄，他將與讀者分享實際招聘經驗及觀察，讓正在英國尋找工作的朋友更了解僱主的期望，以及如何在求職過程中有效展現自己的能力與價值。"
+      }
+    }
+  }
+]
