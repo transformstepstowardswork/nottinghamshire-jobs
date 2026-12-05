@@ -385,6 +385,16 @@
 .editorial-meta > span:first-child { color: var(--accent-deep); font-weight: 650; }
 .editorial-summary { margin: .6rem 0 0; line-height: 1.65; color: var(--muted); }
 .article-credit { color: var(--muted); font-size: .9rem; margin-block: .5rem; }
+.columnist-navigation { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-bottom: 1.5rem; }
+.columnist-directory { max-width: 760px; }
+.columnist-entry { display: flex; align-items: start; flex-wrap: wrap; gap: 1.25rem; padding-block: 1.5rem; border-bottom: 1px solid var(--border-subtle); }
+.columnist-entry > div, .columnist-profile > div { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
+.columnist-entry h2 { margin-top: 0; }
+.columnist-profile { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.columnist-photo { width: 96px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.columnist-biography { white-space: normal; }
+.contribution-notice { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--border-subtle); padding-left: 1rem; margin-block: 1rem; }
+.contribution-notice p { margin-block: .5rem; }
 .editorial-card__image { align-self: start; display: block; width: 120px; height: auto; max-height: 160px; object-fit: contain; border-radius: 10px; margin-top: .5rem; }
 .article-tags { display: flex; flex-wrap: wrap; gap: .2rem .85rem; margin-top: .9rem; }
 .tag-chip { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent-deep); font-size: .8125rem; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }

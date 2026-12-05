@@ -1,0 +1,7 @@
+{% assign registered = nil %}
+{% assign included_author_id = include.item.author_id | default: '' | strip %}
+{% if included_author_id != '' %}{% assign registered = site.data.columnists | where: 'id', included_author_id | where: 'approved', true | first %}{% endif %}
+{% assign author_credit = include.item.author_name | default: '' | strip %}
+{% if author_credit == '' %}{% assign author_credit = registered.locales[page.locale].display_name | default: registered.display_name %}{% endif %}
+{% assign profile_path = '/articles/columnists/' %}{% if page.locale == 'zh-Hant' %}{% assign profile_path = '/articles/zh-hant/columnists/' %}{% endif %}
+{% if registered %}<a href="{{ profile_path | append: registered.id | append: '/' | relative_url }}">{{ author_credit | escape }}</a>{% else %}{{ author_credit | escape }}{% endif %}

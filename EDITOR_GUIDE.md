@@ -49,7 +49,7 @@ destination and internal navigation when verifying publication.
 Required: `title` and `date` (actual publication date, `YYYY-MM-DD`).
 
 Optional: `summary`, `category`, `tags`, `image`, `image_alt`, `author_name`,
-`source_name` and `source_url`.
+`source_name`, `source_url`, and the contributed-article fields below.
 
 Use a concise summary that helps a reader choose the article. Select the most
 useful primary category; topics are a separate multi-value list.
@@ -127,3 +127,154 @@ and recovery; never change publisher settings to force an entry online.
 Repository branches and committed drafts are public, even before publication.
 Keep private material out of this repository. The generated image directory and
 `_data/editorial_images.json` are build output, not additional content to maintain.
+
+
+## Guest columnists and contributed articles (schema v2)
+
+Authors are independent of categories and topic tags. Register a recurring writer
+once in `_data/columnists.json`, a JSON array. Each entry has:
+
+- `id`: unique stable lowercase letters/digits separated by single hyphens. The
+  intended first real ID is `recruiterinuk`. Keep it when a name changes.
+- `approved`: boolean. Set true only after Anthony approves publishing both
+  language profiles. False entries are excluded from the directory and generated
+  profiles and cannot be referenced by published articles. This repository is
+  public: keep private/incomplete biographies outside it, including draft branches.
+- `display_name`: author's chosen credited name; do not invent a translation.
+- `profile_platform` and `profile_url`: platform name and HTTP(S) public URL.
+- `locales`: `en` and `zh-Hant`, each with required plain-text `headline` and
+  `biography`; optional authorised `display_name` and `image_alt`. Both languages
+  are required, so the site never substitutes English biography for Chinese.
+- Optional `profile_image`: an approved original under
+  `/nottinghamshire-jobs/media/images/`, using a safe filename and
+  jpg/jpeg/png/webp/gif extension. The file must exist. With an image,
+  `image_approved: true` and meaningful `image_alt` in both locales are required.
+  Never download a social profile photograph automatically.
+
+Update the same registry entry to change a biography/headline/image after approval.
+No code changes or manual article lists are needed for later writers. The build
+creates both static profiles in the ignored `_columnists_en/` and `_columnists_zh/`
+folders. Do not edit these generated files. Profiles live at
+`/articles/columnists/<id>/` and `/articles/zh-hant/columnists/<id>/`, beneath the
+configured site base path. Directories and language switches work without JS.
+Profiles list only that language's published articles, newest publication first.
+All entries remain readable without JS; with JS the shared archive provides
+search, topic/category filtering and twelve-entry pagination.
+
+### Attribution and permission
+
+`author_id` is optional and Article-only. When supplied it must reference an
+approved registered columnist. Keep an article's original `author_name` intact,
+even when it differs from the registry display name. That supplied credit is
+shown and linked to the profile; the registry name is only a fallback for absent
+credits. Do not alter a supplied credit to match the registry. Existing credited
+one-off articles without an ID keep their existing rendering.
+
+For new contributed content, use `contribution: original` on the unchanged
+Traditional Chinese version, and `contribution: adaptation` on its UK English
+adaptation. Both require nonblank `author_name`, `source_name`, HTTP(S)
+`source_url`, and boolean `republication_permission: true`. An adaptation also
+requires `adaptation_permission: true`. Set these booleans only after confirming
+permission for this specific republication and English adaptation; an author
+registration or credit never establishes permission. Registered columnist
+articles require contribution metadata. One-off authorised contributions may
+use these same notices without an author ID. Ordinary historical third-party
+credits do not automatically acquire a guest notice.
+
+The layout renders the permission/adaptation notice separately from the body;
+editors must not insert it into or rewrite the original text to add attribution.
+`source_url` always links to the individual original article, never merely the
+profile. On multi-part Threads articles, retrieve every part, verify the correct
+sequence and completeness, retain the opening-post URL as `source_url`, and
+optionally record the ordered additional URLs in `source_parts` (HTTP(S) list).
+Keep source verification/permission evidence in the approved editorial working
+context; do not publish private correspondence as article metadata.
+
+### Preserve the original; adapt the English faithfully
+
+The Chinese article body must remain **100% unchanged**: Cantonese/Traditional
+Chinese wording, embedded English, spelling errors, punctuation, emojis, paragraph
+structure and voice. Do not proofread, standardise or polish it. An editorial
+title can be separate metadata when the original has no title; keep the original
+opening text. Keep any editorial introduction/summary/explanation clearly separate
+from the original body. Preserve factual claims, personal experiences,
+qualifications, nuance and voice in the faithful, natural UK English adaptation.
+Do not add recruitment claims as if the writer made them.
+
+Create both versions with the same unused timestamp filename and `author_id`.
+The validator checks same-filename counterparts for identifier consistency. For
+an existing pair with different filenames, preserve its URLs and check that pair
+explicitly during editorial review; do not rename it to satisfy convention.
+
+### Valid structural example (synthetic, not approved content to publish)
+
+These examples are valid together after registering the following **synthetic**
+profile. They are not permission evidence for any real writer and must stay out
+of public content. Replace every factual value with approved material for real use.
+
+```json
+[
+  {
+    "id": "example-writer",
+    "approved": true,
+    "display_name": "Example Writer",
+    "profile_platform": "Example",
+    "profile_url": "https://example.org/writer",
+    "locales": {
+      "en": {"headline": "Synthetic professional introduction", "biography": "A fictional biography used only to demonstrate the schema."},
+      "zh-Hant": {"headline": "純屬示例的專業簡介", "biography": "此虛構簡介僅用於示範欄位格式。"}
+    }
+  }
+]
+```
+
+English `_articles_en/2026-12-05-12-00-00.md` metadata:
+
+```yaml
+---
+title: "An example of interview preparation"
+date: "2026-12-05"
+category: "Job seeking"
+tags: [Interviews]
+author_id: "example-writer"
+author_name: "Example Writer"
+source_name: "Example"
+source_url: "https://example.org/writer/post/1"
+contribution: "adaptation"
+republication_permission: true
+adaptation_permission: true
+---
+```
+
+Traditional Chinese `_articles_zh/2026-12-05-12-00-00.md` metadata:
+
+```yaml
+---
+title: "面試準備示例"
+date: "2026-12-05"
+category: "求職"
+tags: [面試]
+author_id: "example-writer"
+author_name: "Example Writer"
+source_name: "Example"
+source_url: "https://example.org/writer/post/1"
+contribution: "original"
+republication_permission: true
+---
+```
+
+### Validate and publish
+
+Run `py -X utf8 scripts/prepare_editorial.py --check` before publication. The
+normal build runs preparation without `--check` to generate profiles and image
+variants before Jekyll. Unknown/unapproved IDs, duplicate registry IDs, invalid
+URLs, missing bilingual profile details, unsafe/missing photographs, missing
+permission metadata and mismatched paired author IDs fail before publication.
+The machine-readable field authority is `scripts/editorial_schema.json` v2.
+
+Use the existing non-deploying Pages readiness PR build and inspect real output,
+including both directories, profiles, original source links and the existing
+Articles/Activities archives. Follow the publication steps above and the runbook;
+Anthony must approve merge/publication. Check the exact deployed revision and
+both language routes after publication. Test fixtures in `tests/` are excluded
+from production; their separate CI artifacts are never deployment inputs.

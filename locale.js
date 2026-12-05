@@ -287,7 +287,7 @@
       const href = link.getAttribute('href') || currentUrl.pathname;
       const section = document.documentElement.dataset.contentSection;
       const base = document.documentElement.dataset.siteBase;
-      link.setAttribute('href', section && base
+      link.setAttribute('href', link.hasAttribute('data-language-page') ? href : section && base
         ? `${base}${section}/${optionLocale === TRADITIONAL_CHINESE_LOCALE ? 'zh-hant/' : ''}`
         : localizedUrl(href, optionLocale, currentUrl.href));
       if (optionLocale === activeLocale) {

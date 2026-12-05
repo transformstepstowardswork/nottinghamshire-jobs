@@ -25,7 +25,7 @@
     const words = normalize(state.q).split(' ').filter(Boolean);
     const matches = entries.filter((entry) => {
       const topics = entry.tags.map(normalize);
-      const haystack = normalize([entry.title, entry.summary, entry.category, ...entry.tags].join(' '));
+      const haystack = normalize([entry.title, entry.summary, entry.author, entry.category, ...entry.tags].join(' '));
       return (!state.category || normalize(entry.category) === normalize(state.category)) &&
         (!state.tag || topics.includes(normalize(state.tag))) &&
         (state.status === 'all' || entry.status === state.status) && words.every((word) => haystack.includes(word));

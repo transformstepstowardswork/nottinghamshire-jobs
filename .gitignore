@@ -10,3 +10,5 @@ _site/
 _data/editorial_images.json
 media/images/generated/
 .editorial-preview/
+_columnists_en/
+_columnists_zh/
