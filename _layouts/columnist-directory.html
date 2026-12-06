@@ -14,7 +14,7 @@ layout: base
     {% assign author_items = site[page.collection] | where: 'author_id', author.id %}
     <article class="columnist-entry">
       {% include editorial-image.html src=author.profile_image alt=local.image_alt class='columnist-photo' thumbnail=true %}
-      <div><h2><a href="{{ articles_root | append: 'columnists/' | append: author.id | append: '/' | relative_url }}">{{ local.display_name | default: author.display_name | escape }}</a></h2><p class="lede">{{ local.headline | escape }}</p><p>{{ local.biography | truncate: 220 | escape }}</p><p class="editorial-muted">{{ author_items.size }} {% if author_items.size == 1 %}{{ ui.published_article }}{% else %}{{ ui.published_articles }}{% endif %}</p></div>
+      <div><h2><a href="{{ articles_root | append: 'columnists/' | append: author.id | append: '/' | relative_url }}">{{ local.display_name | default: author.display_name | escape }}</a></h2><p class="lede">{{ local.headline | escape }}</p><p>{{ local.biography | escape }}</p><p class="editorial-muted">{{ author_items.size }} {% if author_items.size == 1 %}{{ ui.published_article }}{% else %}{{ ui.published_articles }}{% endif %}</p></div>
     </article>
   {% endfor %}
   </div>
