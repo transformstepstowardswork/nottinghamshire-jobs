@@ -14,7 +14,12 @@ def prepare():
     authors[0]['profile_image'] = '/nottinghamshire-jobs/media/images/example.png'
     authors[0]['image_approved'] = True
     for local in authors[0]['locales'].values(): local['image_alt'] = 'Synthetic approved portrait'
-    Path('_data/columnists.json').write_text(json.dumps(authors, ensure_ascii=False), encoding='utf-8')
+    # Preserve real registered authors so existing contributed articles remain valid.
+    registry = Path('_data/columnists.json')
+    existing = json.loads(registry.read_text(encoding='utf-8'))
+    if {author['id'] for author in existing} & {author['id'] for author in authors}:
+        raise ValueError('Synthetic columnist IDs collide with the existing registry')
+    registry.write_text(json.dumps(existing + authors, ensure_ascii=False), encoding='utf-8')
     for locale, collection in [('en', '_articles_en'), ('zh-Hant', '_articles_zh')]:
         for i in range(14):
             fields = contribution(locale)
