@@ -15,5 +15,22 @@
         "biography": "從香港的屋苑保安員，到跨國企業的招聘主管，Recruiter In UK 擁有15年企業內部招聘經驗，曾負責亞太區、歐洲、中東、非洲及美國市場的招聘工作，並獲得國際教練（Coaching）認證。\n\n憑藉在香港及英國的招聘經驗，他從企業招聘人員及求職者的不同角度，分享招聘決策背後的考慮、面試技巧、求職經驗，以及不同地區的職場文化。\n\n透過在 Transform Jobs 的專欄，他將與讀者分享實際招聘經驗及觀察，讓正在英國尋找工作的朋友更了解僱主的期望，以及如何在求職過程中有效展現自己的能力與價值。"
       }
     }
+  },
+  {
+    "id": "ale-channelhk",
+    "approved": true,
+    "display_name": "Ale-Channel@走佬就要酒",
+    "profile_platform": "Threads",
+    "profile_url": "https://www.threads.com/@ale_channelhk",
+    "locales": {
+      "en": {
+        "headline": "Scotland-based NHS Band 7 specialist nurse and prescriber",
+        "biography": "Ale-Channel@走佬就要酒 is based in Scotland and describes himself on Threads as an NHS Band 7 specialist nurse and prescriber. He shares observations and practical advice on NHS job applications and promotion interviews, alongside writing about UK life, local food and drink."
+      },
+      "zh-Hant": {
+        "headline": "居於蘇格蘭的 NHS Band 7 專科護士及處方護士",
+        "biography": "Ale-Channel@走佬就要酒 現居蘇格蘭，在 Threads 個人簡介中介紹自己為 NHS Band 7 專科護士（Prescriber）。他分享 NHS 求職及升職面試的觀察與實用心得，也撰寫移英生活、本地美食及飲酒評測。"
+      }
+    }
   }
 ]
