@@ -48,7 +48,7 @@ test('Jobs and Support expose only static locale hooks and the shared language s
   assert.match(index, /data-locale-link/);
   assert.match(support, /data-locale-link/);
   assert.doesNotMatch(support, /data-locale-copy-pending/);
-  assert.match(support, /https:\/\/forms\.cloud\.microsoft\/e\/7A0mceck5C/);
+  assert.ok(support.includes('https://docs.google.com/forms/d/e/1FAIpQLSdNvpfdxKyYjFht-jtmrJQWefQim73-8gIyjxbJ3rtxWtCBLg/viewform?pli=1'));
   assert.doesNotMatch(locale, /MutationObserver/);
   assert.doesNotMatch(locale, /querySelectorAll\('\[data-locale-copy-pending/);
 

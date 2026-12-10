@@ -46,7 +46,7 @@ def verify(site, source=ROOT):
             errors.append(f'{name}: internal source must not enter public output')
     if (site / 'support.html').is_file():
         support = (site / 'support.html').read_text(encoding='utf-8')
-        if 'https://forms.cloud.microsoft/e/7A0mceck5C' not in support:
+        if 'https://docs.google.com/forms/d/e/1FAIpQLSdNvpfdxKyYjFht-jtmrJQWefQim73-8gIyjxbJ3rtxWtCBLg/viewform?pli=1' not in support:
             errors.append('support.html: expected enquiry destination missing')
     for path in site.rglob('*.html'):
         text = path.read_text(encoding='utf-8')
