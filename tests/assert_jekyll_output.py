@@ -17,7 +17,7 @@ for name in ['app.js', 'jobs.csv', 'locale.js', 'styles.css', 'logo_wbg.jpg', 'm
 for name in ['index.html', 'support.html']:
     assert (site / name).read_bytes() == Path(name).read_bytes(), name
 assert 'fetch(`jobs.csv?updated=' in (site / 'app.js').read_text(encoding='utf-8')
-assert 'https://forms.cloud.microsoft/e/7A0mceck5C' in (site / 'support.html').read_text(encoding='utf-8')
+assert 'https://docs.google.com/forms/d/e/1FAIpQLSdNvpfdxKyYjFht-jtmrJQWefQim73-8gIyjxbJ3rtxWtCBLg/viewform?pli=1' in (site / 'support.html').read_text(encoding='utf-8')
 en = (site / 'articles/index.html').read_text(encoding='utf-8')
 zh = (site / 'articles/zh-hant/index.html').read_text(encoding='utf-8')
 assert 'English synthetic sample' in en and '中文測試文章' not in en
