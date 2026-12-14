@@ -32,5 +32,22 @@
         "biography": "Ale-Channel@走佬就要酒 現居蘇格蘭，在 Threads 個人簡介中介紹自己為 NHS Band 7 專科護士（Prescriber）。他分享 NHS 求職及升職面試的觀察與實用心得，也撰寫移英生活、本地美食及飲酒評測。"
       }
     }
+  },
+  {
+    "id": "warrington-community-news",
+    "approved": true,
+    "display_name": "Warrington 街坊日報",
+    "profile_platform": "Facebook",
+    "profile_url": "https://www.facebook.com/profile.php?id=61594431984961",
+    "locales": {
+      "en": {
+        "headline": "Community-led local news and everyday information from Warrington",
+        "biography": "By sharing local news, everyday information and interesting places to visit in Warrington, we hope to help our neighbours get to know the place they live, settle into life in the UK and build stronger connections with the local community.\n\nWe are a group of local residents who spend our time after work gathering and organising information. We hope to do what we can to contribute to our community. We are not a professional news team, so if you spot any errors or omissions, we welcome constructive corrections and appreciate your understanding.\n\nIf you enjoy what we share, please follow our page! If you come across local news, community events, interesting places or useful information that you would like to share with your neighbours, please feel free to send us a private message.\n\nLet’s get to know Warrington together."
+      },
+      "zh-Hant": {
+        "headline": "由街坊主理的 Warrington 本地新聞及生活資訊平台",
+        "biography": "我哋希望透過分享 Warrington 本地新聞、生活資訊同有趣去處，幫助各位街坊更了解自己居住嘅地方，融入英國生活，同社區建立更多連繫。\n\n我哋係一班利用放工後時間搜羅同整理資訊嘅街坊，希望盡自己所能，為社區出一分力。我哋並非專業新聞團隊，如有錯漏，歡迎大家善意指正，亦希望大家多多包容。\n\n如果你鍾意我哋嘅分享，歡迎關注專頁！如果你發現本地新聞、社區活動、有趣地方，或者有實用資訊想同街坊分享，亦歡迎 PM 我哋。\n\n一齊認識 Warrington。"
+      }
+    }
   }
 ]
